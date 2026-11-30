@@ -1,16 +1,24 @@
 package solusi
 
-fun gradeOf(nilai: Int): String = when (nilai) {
-    in 90..100 -> "A"
-    in 80..89 -> "B"
-    in 70..79 -> "C"
-    in 60..69 -> "D"
-    else -> "E"
+class ScoreBoard(private val skorMentah: List<Int?>) {
+    val skorValid: List<Int> = skorMentah.filterNotNull()
+
+    fun skorKelulusan(batasLulus: Int): List<Int> {
+        return skorValid.filter { it >= batasLulus }.sortedDescending()
+    }
+}
+
+fun cetakRentangGanjil(sampai: Int) {
+    for (i in 1..sampai step 2) {
+        if (i > 1) print(" ")
+        print(i)
+    }
+    println()
 }
 
 fun main() {
-    val nilaiMahasiswa = listOf(95, 82, 71, 60, 45)
-    for (nilai in nilaiMahasiswa) {
-        println("Nilai $nilai -> Grade ${gradeOf(nilai)}")
-    }
+    val papan = ScoreBoard(listOf(85, null, 72, 90, null, 55, 100))
+    println("Skor lulus (>= 70): ${papan.skorKelulusan(70)}")
+
+    cetakRentangGanjil(10)
 }
